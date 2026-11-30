@@ -1,21 +1,46 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;600;700&family=Manrope:wght@500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;600;700&family=Manrope:wght@500;600;700&display=swap">
 <title>Time Zone</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#5b5bf0">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+
 <style>
-:root{--bg:#f5f6fa;--cd:#fff;--tx:#1b1d27;--mu:#757a8c;--bd:#e4e6ee;--ac:#5b5bf0;--ok:#16a34a;--wa:#d97706;--no:#dc2626;color-scheme:light;box-sizing:border-box}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1117;--cd:#1a1d27;--tx:#eceef5;--mu:#9296a8;--bd:#2a2e3b;--ac:#8080ff;--ok:#4ade80;--wa:#fbbf24;--no:#f87171;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0f1117;--cd:#1a1d27;--tx:#eceef5;--mu:#9296a8;--bd:#2a2e3b;--ac:#8080ff;--ok:#4ade80;--wa:#fbbf24;--no:#f87171;color-scheme:dark}
+:root{
+  --bg:#f5f6fa;--cd:#fff;--tx:#1b1d27;--mu:#757a8c;
+  --bd:#e4e6ee;--ac:#5b5bf0;--ok:#16a34a;--wa:#d97706;--no:#dc2626;
+  color-scheme:light;box-sizing:border-box
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1117;--cd:#1a1d27;--tx:#eceef5;--mu:#9296a8;
+    --bd:#2a2e3b;--ac:#8080ff;--ok:#4ade80;--wa:#fbbf24;--no:#f87171;
+    color-scheme:dark
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1117;--cd:#1a1d27;--tx:#eceef5;--mu:#9296a8;
+  --bd:#2a2e3b;--ac:#8080ff;--ok:#4ade80;--wa:#fbbf24;--no:#f87171;
+  color-scheme:dark
+}
 *{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font-family:Manrope,Estedad,Vazirmatn,Tahoma,system-ui,sans-serif;padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 24px)}
+html,body{margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--tx);
+  font-family:Manrope,Estedad,Vazirmatn,Tahoma,system-ui,sans-serif;
+  padding:calc(env(safe-area-inset-top,0px) + 14px) 14px calc(env(safe-area-inset-bottom,0px) + 24px);
+  overflow-x:hidden
+}
+#app{width:100%;max-width:1200px;margin-inline:auto;min-width:0}
 h1{font-size:19px;margin:0}
 .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .ib{flex:none;background:var(--cd);border:1px solid var(--bd);color:var(--mu);width:34px;height:34px;border-radius:10px;padding:0;display:flex;align-items:center;justify-content:center}
@@ -26,7 +51,7 @@ button svg{vertical-align:-3px}
 .rc{flex:1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .chip.g{background:var(--ok);color:#fff;border-color:var(--ok)}
 .st.ot{border-color:var(--no)}.st.ot::before{background:var(--no)}.ot .tm,.ot .tag{color:var(--no)}
-.grid{gap:8px;grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;width:100%}
 .st{padding:11px 10px 9px;gap:5px;border-radius:16px}
 .st input{padding:4px 6px;font-size:13px;border-radius:9px}
 .nm{font-size:14px;gap:2px}
@@ -41,40 +66,44 @@ button.dl{background:var(--d10) no-repeat;background-size:100% 100%;color:var(--
 .chip.r{background:var(--no);color:#fff;border-color:var(--no)}.chip:disabled{opacity:.4}
 .ov{position:absolute;inset:0;z-index:2;background:rgba(127,127,127,.08)}
 .ov .ck{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:8px;border:1.5px solid var(--mu);background:var(--cd);display:flex;align-items:center;justify-content:center;color:#fff}
-.ov.on{background:rgba(124,124,255,.16);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:inset 0 0 0 1.5px var(--ac)}.ov.on .ck{background:var(--ac);border-color:var(--ac)}
-.nwf{display:grid;grid-template-columns:2fr 1fr 40px;gap:6px}
+.ov.on{background:rgba(124,124,255,.16);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:inset 0 0 0 1.5px var(--ac)}
+.ov.on .ck{background:var(--ac);border-color:var(--ac)}
+.nwf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) 40px;gap:6px}
 .st .dn{border:0;border-radius:10px;height:38px;background:var(--d10) no-repeat;background-size:100% 100%;text-align:start}
 .nwf button.dl{height:38px;padding:0;font-size:13px;border-radius:10px;display:flex;align-items:center;justify-content:center}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .bx,.st{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:12px}
 .bx small{color:var(--mu);display:block;font-size:12px}.bx b{font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
-.st{border:1px solid var(--bd);border-radius:20px;padding:16px 14px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 12px rgba(0,0,0,.07);position:relative;overflow:hidden}
+.st{border:1px solid var(--bd);border-radius:20px;padding:16px 14px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 12px rgba(0,0,0,.07);position:relative;overflow:hidden;min-width:0}
 .st::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--bd)}
 .st.run::before{background:var(--ok)}.st.pau::before{background:var(--wa)}
-.st .tag{padding:2px 9px;border-radius:99px;background:var(--bg)}
 .st input{border-radius:12px;border-color:transparent;text-align:center;font-size:14px;padding:7px}
-:root{--d10:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' fill='none' rx='10' stroke='%23808080' stroke-opacity='.4' stroke-width='3' stroke-dasharray='5 9' stroke-linecap='round'/%3E%3C/svg%3E");--d14:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' fill='none' rx='14' stroke='%23808080' stroke-opacity='.4' stroke-width='3' stroke-dasharray='5 9' stroke-linecap='round'/%3E%3C/svg%3E");--d20:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' fill='none' rx='20' stroke='%23808080' stroke-opacity='.4' stroke-width='3' stroke-dasharray='5 9' stroke-linecap='round'/%3E%3C/svg%3E")}
+:root{
+  --d10:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' fill='none' rx='10' stroke='%23808080' stroke-opacity='.4' stroke-width='3' stroke-dasharray='5 9' stroke-linecap='round'/%3E%3C/svg%3E");
+  --d14:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' fill='none' rx='14' stroke='%23808080' stroke-opacity='.4' stroke-width='3' stroke-dasharray='5 9' stroke-linecap='round'/%3E%3C/svg%3E");
+  --d20:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='100%25'%3E%3Crect width='100%25' height='100%25' fill='none' rx='20' stroke='%23808080' stroke-opacity='.4' stroke-width='3' stroke-dasharray='5 9' stroke-linecap='round'/%3E%3C/svg%3E")
+}
 .st.nw{border:0;background:var(--d20) no-repeat;background-size:100% 100%;box-shadow:none;justify-content:center;text-align:center;color:var(--mu)}
 .st.nw::before{display:none}
 .st.run{border-color:var(--ok)}.st.pau{border-color:var(--wa)}
-.nm{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 22px;font-weight:700;text-align:center}
+.nm{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0 22px;font-weight:700;text-align:center;min-width:0}
 .nm>span:last-child{display:contents!important}
 .nm .dm{position:absolute;top:-6px;inset-inline-end:-8px}
 .tag{font-size:11px;color:var(--mu);font-weight:400}.run .tag{color:var(--ok)}.pau .tag{color:var(--wa)}
 .tm{font-size:22px;font-weight:700;direction:ltr;text-align:center;font-variant-numeric:tabular-nums}
 .co{text-align:center;color:var(--mu);font-size:14px}
-.bt{display:flex;gap:6px}
-input,textarea{width:100%;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:8px;font:inherit;font-size:16px}
+.bt{display:flex;gap:6px;min-width:0}
+input,textarea{width:100%;min-width:0;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;padding:8px;font:inherit;font-size:16px}
 textarea{min-height:60vh;resize:vertical}
-button{flex:1;border:0;border-radius:10px;padding:10px 4px;font:inherit;font-size:14px;color:#fff;background:var(--ac)}
+button{flex:1;min-width:0;border:0;border-radius:10px;padding:10px 4px;font:inherit;font-size:14px;color:#fff;background:var(--ac)}
 button.g{background:var(--ok)}button.r{background:var(--no)}button.w{background:var(--wa)}
 button.l{background:none;color:var(--mu);font-size:12px;padding:2px}
 .dt{font-size:13px;color:var(--mu);display:flex;flex-direction:column;gap:4px}
 .dt div{display:flex;justify-content:space-between;gap:6px}
 .ad{display:flex;gap:6px}.ad input{padding:6px;font-size:14px}.ad button{flex:0 0 40px}
-.li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px}
-.cf{display:grid;grid-template-columns:2fr 1.4fr auto;gap:6px;margin-bottom:8px}.cf button{flex:none;padding:8px 12px}
+.li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bd);font-size:14px;gap:8px}
+.cf{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.4fr) auto;gap:6px;margin-bottom:8px}
+.cf button{flex:none;padding:8px 12px}
 .tabs{position:fixed;inset:auto 0 0 0;display:flex;background:var(--cd);border-top:1px solid var(--bd);padding:6px 6px calc(env(safe-area-inset-bottom,0px) + 6px)}
 .tabs button{background:none;color:var(--mu);font-size:12px}.tabs button.on{color:var(--ac);font-weight:700}
 .hd{direction:ltr}.hd h1{flex:1;text-align:center;unicode-bidi:plaintext}
@@ -88,14 +117,79 @@ button.l{background:none;color:var(--mu);font-size:12px;padding:2px}
 .pp2{position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);max-height:80vh;overflow:auto;background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:14px;box-shadow:0 10px 32px rgba(0,0,0,.25)}
 .pp2 .sh{display:none}
 .hd>.hc{width:78px}.dt0{font-size:11px;color:var(--mu);direction:ltr;white-space:nowrap}.pp small.hh{margin:-6px 0 8px}
-.bk{display:flex;justify-content:space-between;font-size:12px;color:var(--mu)}.bk b{color:var(--tx);font-weight:600}
+.bk{display:flex;justify-content:space-between;font-size:12px;color:var(--mu)}
+.bk b{color:var(--tx);font-weight:600}
 .bk.tt{border-top:1px solid var(--bd);padding-top:4px;font-size:13px}.bk.tt b{color:var(--ok)}
 .bk{gap:8px}.bk.bf span:last-child{color:var(--tx);text-align:end}
-.md{display:flex;gap:4px;justify-content:center}.mc{display:inline-flex;align-items:center;gap:3px;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--mu);font-weight:400}.mc.on{background:var(--ok);color:#fff}.pau .mc.on{background:var(--wa)}.ot .mc.on{background:var(--no)}.pp2 .bx{border:0;padding:0;background:none;margin-bottom:0!important}
+.md{display:flex;gap:4px;justify-content:center}
+.mc{display:inline-flex;align-items:center;gap:3px;font-size:11px;padding:2px 8px;border-radius:99px;background:var(--bg);color:var(--mu);font-weight:400}
+.mc.on{background:var(--ok);color:#fff}.pau .mc.on{background:var(--wa)}.ot .mc.on{background:var(--no)}
+.pp2 .bx{border:0;padding:0;background:none;margin-bottom:0!important}
+
+/* تنظیمات واکنش‌گرا برای گوشی و تبلت */
+@media(max-width:600px){
+  body{
+    padding-left:10px;
+    padding-right:10px;
+    padding-bottom:calc(env(safe-area-inset-bottom,0px) + 80px)
+  }
+  #app{max-width:100%}
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px
+  }
+  .st{
+    min-width:0;
+    padding:12px 8px 10px;
+    border-radius:15px;
+    gap:7px
+  }
+  .st .bt{gap:5px}
+  .st .bt button:not(.chip){
+    font-size:12px;
+    padding:8px 2px;
+    white-space:nowrap
+  }
+  .nm{font-size:13px;padding:0 20px}
+  .tm{font-size:19px}
+  .co{font-size:12px}
+  .tag{font-size:10px}
+  .chip{padding:6px 9px;font-size:11px}
+  .row{gap:7px}
+  .bx{padding:10px}
+  .bx b{font-size:16px}
+  .cf{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:5px}
+  .cf input{padding:7px 5px;font-size:13px}
+  .cf button{padding:7px 4px}
+  .hd{margin-bottom:12px}
+  .hd>.hc{width:68px}
+  .hd h1{font-size:17px}
+  .pp{left:10px;max-width:calc(100vw - 20px)}
+}
+
+/* گوشی‌های خیلی باریک */
+@media(max-width:360px){
+  body{padding-left:8px;padding-right:8px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .st{padding:13px 12px}
+  .st .bt button:not(.chip){font-size:13px}
+  .row{grid-template-columns:1fr}
+  .hd>.hc{width:62px}
+  .dt0{font-size:10px}
+}
+
+/* نمایشگرهای بزرگ */
+@media(min-width:900px){
+  body{padding-left:24px;padding-right:24px}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .st{padding:17px 15px}
+}
 </style>
 </head>
+
 <body>
 <div id="app"></div>
+
 <script>
 var T={fa:{app:'Time Zone',tabs:['سیستم‌ها','گزارش','یادداشت'],set:'تنظیمات',th:'نمایش',au:'خودکار',lt:'روشن',dk:'شب',nn:'سیستم جدید',ok:'افزودن',sy:'سیستم‌ها',ed:'ویرایش',sv:'ذخیره',cn:'انصراف',ask:'حذف این سیستم؟',yes:'بله، حذف',sel:'انتخاب',all:'انتخاب همه',ask2:'# سیستم حذف شود؟',rts:'نرخ بازی (ساعتی)',oth:'نرخ دلخواه',dur:'مدت',min:'دقیقه',opn:'آزاد',rt1:'شروع با نرخ',tup:'زمان تمام شد',gm:'مبلغ بازی',gl:'مبلغ دور',sat:'شروع از ساعت',tmd:'تایمی',hp:'ساعت بازی',bkt:'پشتیبان‌گیری',bkd:'دانلود فایل',bkc:'کپی متن',bkf:'بازیابی از فایل',bkr:'بازیابی از متن',bkp2:'برای بازیابی، متن پشتیبان را اینجا بچسبانید',bke:'فایل یا متن معتبر نیست',bko:'اطلاعات بازیابی شد',bkk:'کپی شد',bka:'اطلاعات فعلی جایگزین می‌شوند. ادامه؟',bky:'بله، بازیابی',cl:'همگام‌سازی و کارمند',cmk:'ساخت مغازه (من مدیرم)',cjc:'کد کارمند یا کد مدیر',cjn:'ورود با کد',cwn:'با ورود با کد، اطلاعات فعلی این گوشی با اطلاعات مغازه جایگزین می‌شود.',cbz:'در حال اتصال...',cer:'اتصال برقرار نشد',cbd:'کد نامعتبر است',crv:'دسترسی شما قطع شده است',cow:'وصل به‌عنوان مدیر',cst:'وصل به‌عنوان کارمند',cof:'آفلاین، با وصل شدن اینترنت همگام می‌شود',con:'همگام',csc:'کد کارمند',coc:'کد بازیابی مدیر (محرمانه)',cnw:'کد جدید',crs:'قطع دسترسی کارمندان',cry:'بله، قطع شود',cot:'خروج',ccp:'کپی',tot:'جمع',nx:'درآمد امروز از فردا به ماه اضافه می‌شود',rst:'ریست',rq:'ریست شود؟',rs2:'بله، ریست',nomenu:'اول در تنظیمات، اقلام بوفه را تعریف کنید',today:'درآمد امروز',month:'درآمد این ماه',cust:'نام مشتری',free:'آزاد',run:'در حال بازی',pau:'متوقف',start:'شروع',stop:'توقف',res:'ادامه',lap:'دور',pay:'تسویه',det:'جزئیات',laps:'دورها',ex:'بوفه',exn:'مورد',exp:'قیمت',cur:'تومان',hrs:'ساعت',ses:'نشست',days:'روزهای اخیر',nts:'یادداشت‌هایم…',name:'نام',rate:'قیمت ساعتی',add:'+ سیستم جدید',lang:'زبان',del:'حذف'},
 en:{app:'Time Zone',tabs:['Stations','Report','Notes'],set:'Settings',th:'Theme',au:'Auto',lt:'Light',dk:'Night',nn:'New station',ok:'Add',sy:'Stations',ed:'Edit',sv:'Save',cn:'Cancel',ask:'Delete this station?',yes:'Yes, delete',sel:'Select',all:'Select all',ask2:'Delete # station(s)?',rts:'Game rates (per hour)',oth:'Custom rate',dur:'Duration',min:'min',opn:'Open',rt1:'Start with rate',tup:'Time is up',gm:'Game',gl:'Lap amount',sat:'Started at',tmd:'Timed',hp:'Hours played',bkt:'Backup',bkd:'Download file',bkc:'Copy text',bkf:'Restore from file',bkr:'Restore from text',bkp2:'Paste backup text here to restore',bke:'Invalid file or text',bko:'Data restored',bkk:'Copied',bka:'Current data will be replaced. Continue?',bky:'Yes, restore',cl:'Sync & staff',cmk:'Create shop (I am the owner)',cjc:'Staff or owner code',cjn:'Join with code',cwn:'Joining with a code replaces this phone data with the shop data.',cbz:'Connecting...',cer:'Could not connect',cbd:'Invalid code',crv:'Your access was removed',cow:'Connected as owner',cst:'Connected as staff',cof:'Offline, will sync when online',con:'Synced',csc:'Staff code',coc:'Owner recovery code (secret)',cnw:'New code',crs:'Remove staff',cry:'Yes, remove',cot:'Disconnect',ccp:'Copy',tot:'Total',nx:"Today's income is added to the month tomorrow",rst:'Reset',rq:'Reset?',rs2:'Yes, reset',nomenu:'Define buffet items in Settings first',today:'Today',month:'This month',cust:'Customer name',free:'Free',run:'Playing',pau:'Paused',start:'Start',stop:'Stop',res:'Resume',lap:'Lap',pay:'Settle',det:'Details',laps:'Laps',ex:'Buffet',exn:'Item',exp:'Price',cur:'',hrs:'hours',ses:'sessions',days:'Recent days',nts:'My notes…',name:'Name',rate:'Hourly rate',add:'+ New station',lang:'Language',del:'Delete'}};
