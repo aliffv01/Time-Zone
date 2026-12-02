@@ -4,12 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;600;700&family=Manrope:wght@500;600;700&display=swap">
-<script src="config.js"></script>
 <title>Time Zone</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#5b5bf0">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
 :root{--bg:#f5f6fa;--cd:#fff;--tx:#1b1d27;--mu:#757a8c;--bd:#e4e6ee;--ac:#5b5bf0;--ok:#16a34a;--wa:#d97706;--no:#dc2626;color-scheme:light;box-sizing:border-box}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1117;--cd:#1a1d27;--tx:#eceef5;--mu:#9296a8;--bd:#2a2e3b;--ac:#8080ff;--ok:#4ade80;--wa:#fbbf24;--no:#f87171;color-scheme:dark}}
@@ -364,7 +359,6 @@ function tick(){if(ymd(new Date())!=LD){LD=ymd(new Date());draw()}S.st.forEach(f
 if(a){a.textContent=tmx(s);if(s.lim>0){var o=el(s)>s.lim,cd=a.parentNode;if(o&&!cd.classList.contains('ot')){cd.classList.add('ot');var tg=cd.querySelector('.tag');if(tg)tg.textContent=t('tup');if(!s.al){s.al=1;save();alarm()}}}}var g=document.querySelector('[data-g="'+i+'"]');if(g)g.textContent=fa(tc(s));if(c)c.textContent=fa(cost(s))+' '+t('cur')})}
 draw();setInterval(tick,1000);
 if(CL){poll();cStart()}
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 </body>
 </html>
